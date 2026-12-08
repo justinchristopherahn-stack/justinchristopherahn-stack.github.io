@@ -38,5 +38,7 @@ name, its Apple Podcasts URL (the player is the same URL on `embed.podcasts.appl
 
 **Add a gallery post:** copy a `<blockquote class="instagram-media">` line in `events.html` and change both URLs.
 
-**Publish:** any static host works: GitHub Pages (push this folder), Netlify Drop
-(drag the folder onto app.netlify.com/drop), or Stanford's own web hosting.
+**Publish:** the site is hosted on GitHub Pages from the repository
+`justinchristopherahn-stack/justinchristopherahn-stack.github.io` (this folder is its git checkout).
+After a change, commit and push to `main` (`git add -A && git commit -m "…" && git push`);
+the live site updates within a minute or two.
