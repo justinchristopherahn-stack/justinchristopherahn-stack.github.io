@@ -11,7 +11,7 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `research.html` | Current projects, SIEPR research presentations, conference presentations |
 | `writing.html` | Published, then unpublished work grouped by topic |
 | `podcasts.html` | Bad Liberals and Between the Headlines: Apple Podcasts players, with Apple and Spotify links |
-| `events.html` | Instagram gallery: official embeds in equal-size tiles |
+| `events.html` | Instagram gallery: official embeds in equal-size tiles, three per row on desktop |
 | `assets/style.css` | All styling; colors are tokens at the top |
 | `viewer.html`, `assets/viewer.js` | Shows a PDF inside the site (PDF.js), so links never download |
 | `assets/site.js` | Abstract / excerpt toggles |
