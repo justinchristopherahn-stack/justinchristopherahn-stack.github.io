@@ -19,8 +19,17 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `papers/`, `slides/` | PDFs linked from the pages |
 | `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
 
-The sidebar and nav are repeated in each page, so change all five when you edit them.
+The nav and footer are repeated in each page, so change all five when you edit them. The photo,
+name and links sidebar is only in `index.html`.
 Substack and Stanford Daily are nav tabs that link straight out to those sites.
+
+**Every time you edit the site, update the "Last updated" date.** It is in the footer of all five
+pages (`Last updated December 2026`). Set it to the current month and year in every page before you
+publish. From this folder, this does all five at once (change the month and year first):
+
+```bash
+sed -i '' -E 's/Last updated [A-Z][a-z]+ [0-9]{4}/Last updated January 2027/' *.html
+```
 
 **Update the resume:** replace `resume.pdf` (keep the name).
 
@@ -40,5 +49,5 @@ name, its Apple Podcasts URL (the player is the same URL on `embed.podcasts.appl
 
 **Publish:** the site is hosted on GitHub Pages from the repository
 `justinchristopherahn-stack/justinchristopherahn-stack.github.io` (this folder is its git checkout).
-After a change, commit and push to `main` (`git add -A && git commit -m "…" && git push`);
-the live site updates within a minute or two.
+After a change, update the "Last updated" date (above), then commit and push to `main`
+(`git add -A && git commit -m "…" && git push`); the live site updates within a minute or two.
