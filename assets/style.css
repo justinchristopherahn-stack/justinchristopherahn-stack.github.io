@@ -449,11 +449,11 @@ section + section { margin-top: 60px; }
   .profile {
     position: static;
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
     gap: 4px 18px;
     align-items: start;
   }
-  .portrait { grid-row: span 3; margin: 0; aspect-ratio: 1 / 1; border-radius: 50%; }
+  .portrait { grid-row: span 3; margin: 0; } /* same 3:4 frame as desktop, tighter crop (portrait-mobile.jpg) */
   .profile-name { font-size: 1.35rem; margin: 0; }
   .profile-roles { margin: 0; }
   .profile-links { border-top: 0; padding-top: 4px; }

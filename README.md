@@ -15,7 +15,7 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `assets/style.css` | All styling; colors are tokens at the top |
 | `viewer.html`, `assets/viewer.js` | Shows a PDF inside the site (PDF.js), so links never download |
 | `assets/site.js` | Abstract / excerpt toggles |
-| `assets/portrait.jpg`, `portrait-head.jpg` | Sidebar photo, and the round crop shown on phones |
+| `assets/portrait.jpg`, `portrait-mobile.jpg` | About-page photo, and the tighter crop shown on phones |
 | `papers/`, `slides/` | PDFs linked from the pages |
 | `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
 
@@ -24,7 +24,7 @@ Substack and Stanford Daily are nav tabs that link straight out to those sites.
 
 **Update the resume:** replace `resume.pdf` (keep the name).
 
-**Change the photo:** replace `assets/portrait.jpg` (3:4) and `assets/portrait-head.jpg` (square, face centered).
+**Change the photo:** replace `assets/portrait.jpg` (3:4) and `assets/portrait-mobile.jpg` (3:4, cropped closer: head to crossed arms).
 
 **Add a paper:** copy an `<article class="entry">` block into the right topic group in `writing.html`,
 and give it a new `id` (plus a matching `aria-controls` / `abs-…` id). Link its PDF as
