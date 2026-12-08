@@ -11,7 +11,7 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `research.html` | Current projects, SIEPR research presentations, conference presentations |
 | `writing.html` | Published, then unpublished work grouped by topic |
 | `podcasts.html` | Bad Liberals and Between the Headlines: Apple Podcasts players, with Apple and Spotify links |
-| `events.html` | Instagram gallery (official embeds) |
+| `events.html` | Instagram gallery: official embeds in equal-size tiles |
 | `assets/style.css` | All styling; colors are tokens at the top |
 | `viewer.html`, `assets/viewer.js` | Shows a PDF inside the site (PDF.js), so links never download |
 | `assets/site.js` | Abstract / excerpt toggles |
@@ -45,7 +45,9 @@ Label the button "abstract" only for an abstract you wrote; otherwise quote the 
 **Add a podcast:** copy a `<section class="podcast">` block in `podcasts.html`, then change the show's
 name, its Apple Podcasts URL (the player is the same URL on `embed.podcasts.apple.com`) and its Spotify URL.
 
-**Add a gallery post:** copy a `<blockquote class="instagram-media">` line in `events.html` and change both URLs.
+**Add a gallery post:** copy a `<div class="ig-tile">` line in `events.html` (newest first) and change both
+Instagram URLs in it. Every tile is the same size: the post's header plus a 4:5 picture, so a taller post
+is trimmed at the bottom and a wider one ends in white space.
 
 **Publish:** the site is hosted on GitHub Pages from the repository
 `justinchristopherahn-stack/justinchristopherahn-stack.github.io` (this folder is its git checkout).

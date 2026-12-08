@@ -267,25 +267,39 @@ section + section { margin-top: 60px; }
 
 /* ---------- Events gallery ---------- */
 
-/* Masonry columns: posts have different heights, so let them stack. */
-.gallery { columns: 2; column-gap: 24px; }
-.gallery .instagram-media {
-  break-inside: avoid;
-  display: block;
-  min-width: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 0 24px !important;
-  border: 1px solid var(--rule) !important;
-  border-radius: 4px !important;
-  box-shadow: none !important;
-  background: var(--surface) !important;
+/* Equal tiles, like the Podcasts cards. Instagram sizes each embed to its own photo, so every
+   tile is the same frame: the post's header bar plus a 4:5 picture (padding-top: 125% of the
+   width, plus the bar's height). Anything taller is clipped; the card links to the post. */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ig-tile {
+  position: relative;
+  padding-top: calc(125% + var(--ig-bar));
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg); /* posts shorter than the frame end in white, like Instagram's card */
+  --ig-bar: 54px;
 }
+.ig-tile > .instagram-media {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--bg) !important;
+}
+.ig-tile > blockquote.instagram-media { height: 100%; }
 .ig-fallback {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 260px;
+  height: 100%;
   font-family: var(--sans);
   font-size: 0.85rem;
 }
@@ -441,6 +455,7 @@ section + section { margin-top: 60px; }
 }
 
 @media (max-width: 780px) {
+  html { font-size: 94%; } /* phones: every rem-based size a touch smaller (body 17px -> 16px) */
   .frame { padding: 0 16px; }
   .topbar { justify-content: flex-start; padding-top: 18px; }
   .nav { gap: 6px 18px; font-size: 0.86rem; }
@@ -460,7 +475,7 @@ section + section { margin-top: 60px; }
   .profile-links li { margin: 0; }
 
   .page-title { font-size: 1.65rem; }
-  .gallery { columns: 1; }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {
