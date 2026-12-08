@@ -104,6 +104,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; margin: 0; }
   gap: var(--gutter);
   padding: 44px 0 0;
 }
+.layout.solo { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- Sidebar profile ---------- */
 
