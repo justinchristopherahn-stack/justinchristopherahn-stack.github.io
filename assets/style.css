@@ -74,7 +74,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; margin: 0; }
 
 .topbar {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
   padding: 30px 0 0;
 }
@@ -104,7 +104,9 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; margin: 0; }
   gap: var(--gutter);
   padding: 44px 0 0;
 }
-.layout.solo { grid-template-columns: minmax(0, 1fr); }
+/* Pages without the profile: one column, centered under the centered menu. */
+.layout.solo { grid-template-columns: minmax(0, var(--measure)); justify-content: center; }
+.layout.solo.wide { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- Sidebar profile ---------- */
 
