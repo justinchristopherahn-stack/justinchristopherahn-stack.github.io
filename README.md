@@ -31,6 +31,15 @@ publish. From this folder, this does all five at once (change the month and year
 sed -i '' -E 's/Last updated [A-Z][a-z]+ [0-9]{4}/Last updated January 2027/' *.html
 ```
 
+**After editing `assets/style.css`, `site.js` or `viewer.js`, change their version tags.** Pages link
+them as `assets/style.css?v=…`. Browsers keep a copy of these files for up to 10 minutes and
+sometimes longer, so a new `v=` value makes them load the edited file right away. From this folder,
+this gives all of them a fresh tag:
+
+```bash
+v=$(date +%s); sed -i '' -E "s/((style\.css|site\.js|viewer\.js)\?v=)[0-9a-z]+/\1$v/g" *.html
+```
+
 **Update the resume:** replace `resume.pdf` (keep the name).
 
 **Change the photo:** replace `assets/portrait.jpg` (3:4) and `assets/portrait-mobile.jpg` (3:4, cropped closer: head to crossed arms).

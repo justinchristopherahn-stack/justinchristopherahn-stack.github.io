@@ -267,12 +267,11 @@ section + section { margin-top: 60px; }
 
 /* ---------- Events gallery ---------- */
 
-/* Equal tiles, like the Podcasts cards, three per row across the full page width (Instagram's
-   embeds need about 326px each). Instagram sizes each embed to its own photo, so every
+/* Equal tiles, like the Podcasts cards: three per row on any screen wider than a phone, two on
+   phones. Instagram sizes each embed to its own photo, so every
    tile is the same frame: the post's header bar plus a 4:5 picture (padding-top: 125% of the
    width, plus the bar's height). Anything taller is clipped; the card links to the post. */
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-@media (max-width: 1100px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ig-tile {
   position: relative;
   padding-top: calc(125% + var(--ig-bar) * var(--ig-scale));
@@ -298,7 +297,7 @@ section + section { margin-top: 60px; }
   background: var(--bg) !important;
 }
 .ig-tile > blockquote.instagram-media { height: 100%; }
-/* A tile narrower than Instagram's embed (two per row on phones): site.js sets --ig-scale, and
+/* A tile narrower than Instagram's embed (a phone, or a small window): site.js sets --ig-scale, and
    the embed is drawn at its 330px minimum and shrunk to fit, header and all. */
 .ig-tile.ig-scaled > .instagram-media {
   width: 330px !important;
@@ -488,7 +487,7 @@ section + section { margin-top: 60px; }
   .page-title { font-size: 1.65rem; }
   .entry-title { font-size: 1.04rem; }       /* Research and Writing titles: 18px -> about 15.6px */
   .bio p { font-size: 1rem; line-height: 1.6; } /* About paragraphs: 17px -> 15px */
-  .gallery { gap: 12px; } /* two per row; site.js shrinks each embed to fit */
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } /* site.js shrinks each embed to fit */
 }
 
 @media print {
