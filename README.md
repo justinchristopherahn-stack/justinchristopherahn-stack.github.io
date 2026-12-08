@@ -1,0 +1,42 @@
+# Justin Ahn — personal site
+
+Plain static HTML: no build step. To preview, double-click `Preview site.command` in the
+Website folder (one level up from here): it serves this folder at http://localhost:8000 and opens
+it in your browser. A page double-clicked in Finder opens as a file instead, and then browsers
+block the Apple Podcasts players and the Instagram posts, and PDFs open in the browser's own viewer.
+
+| File | What it holds |
+|---|---|
+| `index.html` | About: bio and interests |
+| `research.html` | Current projects, SIEPR research presentations, conference presentations |
+| `writing.html` | Published, then unpublished work grouped by topic |
+| `podcasts.html` | Bad Liberals and Between the Headlines: Apple Podcasts players, with Apple and Spotify links |
+| `events.html` | Instagram gallery (official embeds) |
+| `assets/style.css` | All styling; colors are tokens at the top |
+| `viewer.html`, `assets/viewer.js` | Shows a PDF inside the site (PDF.js), so links never download |
+| `assets/site.js` | Abstract / excerpt toggles |
+| `assets/portrait.jpg`, `portrait-head.jpg` | Sidebar photo, and the round crop shown on phones |
+| `papers/`, `slides/` | PDFs linked from the pages |
+| `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
+
+The sidebar and nav are repeated in each page, so change all five when you edit them.
+Substack and Stanford Daily are nav tabs that link straight out to those sites.
+
+**Update the resume:** replace `resume.pdf` (keep the name).
+
+**Change the photo:** replace `assets/portrait.jpg` (3:4) and `assets/portrait-head.jpg` (square, face centered).
+
+**Add a paper:** copy an `<article class="entry">` block into the right topic group in `writing.html`,
+and give it a new `id` (plus a matching `aria-controls` / `abs-…` id). Link its PDF as
+`viewer.html?file=papers/NAME.pdf&amp;title=Title%20of%20the%20paper` so it opens in the page.
+Label the button "abstract" only for an abstract you wrote; otherwise quote the work and label it "excerpt".
+
+**Add slides from PowerPoint:** export the deck to PDF first (File → Export → PDF) and put it in `slides/`.
+
+**Add a podcast:** copy a `<section class="podcast">` block in `podcasts.html`, then change the show's
+name, its Apple Podcasts URL (the player is the same URL on `embed.podcasts.apple.com`) and its Spotify URL.
+
+**Add a gallery post:** copy a `<blockquote class="instagram-media">` line in `events.html` and change both URLs.
+
+**Publish:** any static host works: GitHub Pages (push this folder), Netlify Drop
+(drag the folder onto app.netlify.com/drop), or Stanford's own web hosting.
