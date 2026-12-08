@@ -18,9 +18,13 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `assets/portrait.jpg`, `portrait-mobile.jpg` | About-page photo, and the tighter crop shown on phones |
 | `papers/`, `slides/` | PDFs linked from the pages |
 | `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
+| `sitemap.xml`, `robots.txt` | Tell search engines which pages exist; list any new page in `sitemap.xml` |
 
 The nav and footer are repeated in each page, so change all five when you edit them. The photo,
 name and links sidebar is only in `index.html`.
+`index.html` also carries a block of structured data (`<script type="application/ld+json">`) that tells
+Google who the site is about. If you add a public profile (Google Scholar, GitHub, a Stanford page),
+add its URL to the `sameAs` list there.
 Substack and Stanford Daily are nav tabs that link straight out to those sites.
 
 **Every time you edit the site, update the "Last updated" date.** It is in the footer of all five

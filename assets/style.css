@@ -134,6 +134,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; margin: 0; }
   font-family: var(--serif);
   font-size: 1.5rem;
   font-weight: 600;
+  line-height: 1.6; /* an h1 since it is the About page's main heading; keep the old spacing */
   letter-spacing: -0.005em;
   margin: 0 0 6px;
 }
