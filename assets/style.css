@@ -275,12 +275,13 @@ section + section { margin-top: 60px; }
 @media (max-width: 1100px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ig-tile {
   position: relative;
-  padding-top: calc(125% + var(--ig-bar));
+  padding-top: calc(125% + var(--ig-bar) * var(--ig-scale));
   overflow: hidden;
   border: 1px solid var(--rule);
   border-radius: 10px;
   background: var(--bg); /* posts shorter than the frame end in white, like Instagram's card */
   --ig-bar: 54px;
+  --ig-scale: 1;
 }
 .ig-tile > .instagram-media {
   position: absolute !important;
@@ -297,6 +298,14 @@ section + section { margin-top: 60px; }
   background: var(--bg) !important;
 }
 .ig-tile > blockquote.instagram-media { height: 100%; }
+/* A tile narrower than Instagram's embed (two per row on phones): site.js sets --ig-scale, and
+   the embed is drawn at its 330px minimum and shrunk to fit, header and all. */
+.ig-tile.ig-scaled > .instagram-media {
+  width: 330px !important;
+  transform: scale(var(--ig-scale));
+  transform-origin: 0 0;
+}
+.ig-tile.ig-scaled > blockquote.instagram-media { height: calc(100% / var(--ig-scale)); }
 .ig-fallback {
   display: flex;
   align-items: center;
@@ -477,7 +486,9 @@ section + section { margin-top: 60px; }
   .profile-links li { margin: 0; }
 
   .page-title { font-size: 1.65rem; }
-  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .entry-title { font-size: 1.04rem; }       /* Research and Writing titles: 18px -> about 15.6px */
+  .bio p { font-size: 1rem; line-height: 1.6; } /* About paragraphs: 17px -> 15px */
+  .gallery { gap: 12px; } /* two per row; site.js shrinks each embed to fit */
 }
 
 @media print {

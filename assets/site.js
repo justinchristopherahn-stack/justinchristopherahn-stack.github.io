@@ -26,3 +26,20 @@ if (location.protocol === "file:") {
     frame.replaceWith(note);
   });
 }
+
+// Events: Instagram's embeds need about 330px of width. A narrower tile (two per row on a
+// phone) draws the embed at 330px and shrinks it to fit; style.css reads --ig-scale.
+const IG_WIDTH = 330;
+const igTiles = document.querySelectorAll(".ig-tile");
+if (igTiles.length) {
+  const fit = (tile) => {
+    const scale = Math.min(1, tile.clientWidth / IG_WIDTH);
+    tile.style.setProperty("--ig-scale", scale.toFixed(4));
+    tile.classList.toggle("ig-scaled", scale < 1);
+  };
+  const watcher = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
+  igTiles.forEach((tile) => {
+    fit(tile);
+    watcher.observe(tile);
+  });
+}
