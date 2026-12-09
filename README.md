@@ -19,6 +19,7 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `papers/`, `slides/` | PDFs linked from the pages |
 | `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
 | `sitemap.xml`, `robots.txt` | Tell search engines which pages exist; list any new page in `sitemap.xml` |
+| `favicon.ico`, `assets/icon-192.png`, `assets/apple-touch-icon.png`, `assets/favicon.svg` | The blue JA icon: in Google results, browser tabs and phone home screens |
 
 The nav and footer are repeated in each page, so change all five when you edit them. The photo,
 name and links sidebar is only in `index.html`.
