@@ -298,10 +298,10 @@ section + section { margin-top: 60px; }
   background: var(--bg) !important;
 }
 .ig-tile > blockquote.instagram-media { height: 100%; }
-/* A tile narrower than Instagram's embed (a phone, or a small window): site.js sets --ig-scale, and
-   the embed is drawn at its 330px minimum and shrunk to fit, header and all. */
+/* site.js draws each embed at a fixed width (--ig-width: 330px, wider on some phone screens) and
+   scales it to the tile (--ig-scale), header and all. */
 .ig-tile.ig-scaled > .instagram-media {
-  width: 330px !important;
+  width: var(--ig-width) !important;
   transform: scale(var(--ig-scale));
   transform-origin: 0 0;
 }

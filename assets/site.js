@@ -27,15 +27,24 @@ if (location.protocol === "file:") {
   });
 }
 
-// Events: Instagram's embeds need about 330px of width. A narrower tile (two per row on a
-// phone) draws the embed at 330px and shrinks it to fit; style.css reads --ig-scale.
-const IG_WIDTH = 330;
+// Events: every tile draws its Instagram embed at one fixed width and scales it to the tile.
+// Instagram offers each picture in several sizes, among them square crops up to 1080 pixels wide,
+// and the browser picks one from the embed's width times the screen's pixel density. Between
+// about 720 and 1080 device pixels a crop can win, and the embed stretches it to the post's shape
+// (on an iPhone, at 3x, 330px asks for 990 and the 4:5 posters came out squished). So the embed is
+// drawn at 330px, about Instagram's minimum, unless that lands in that range; then it is drawn at
+// 1100 device pixels, past every crop. style.css reads both values.
 const igTiles = document.querySelectorAll(".ig-tile");
 if (igTiles.length) {
+  const embedWidth = () => {
+    const pixels = 330 * (window.devicePixelRatio || 1);
+    return pixels > 700 && pixels < 1100 ? 330 * 1100 / pixels : 330;
+  };
   const fit = (tile) => {
-    const scale = Math.min(1, tile.clientWidth / IG_WIDTH);
-    tile.style.setProperty("--ig-scale", scale.toFixed(4));
-    tile.classList.toggle("ig-scaled", scale < 1);
+    const width = embedWidth();
+    tile.style.setProperty("--ig-width", width.toFixed(2) + "px");
+    tile.style.setProperty("--ig-scale", (tile.clientWidth / width).toFixed(4));
+    tile.classList.add("ig-scaled");
   };
   const watcher = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)));
   igTiles.forEach((tile) => {

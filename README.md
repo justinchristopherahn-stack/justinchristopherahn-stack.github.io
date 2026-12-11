@@ -14,7 +14,7 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `events.html` | Instagram gallery: official embeds in equal-size tiles, three per row on desktop and two on phones |
 | `assets/style.css` | All styling; colors are tokens at the top |
 | `viewer.html`, `assets/viewer.js` | Shows a PDF inside the site (PDF.js), so links never download |
-| `assets/site.js` | Abstract / excerpt toggles; shrinks Instagram embeds to fit narrow tiles |
+| `assets/site.js` | Abstract / excerpt toggles; draws Instagram embeds at a fixed width and scales them to their tiles |
 | `assets/portrait.jpg`, `portrait-mobile.jpg` | About-page photo, and the tighter crop shown on phones |
 | `papers/`, `slides/` | PDFs linked from the pages |
 | `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
