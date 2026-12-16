@@ -18,6 +18,7 @@ block the Apple Podcasts players and the Instagram posts, and PDFs open in the b
 | `assets/portrait.jpg`, `portrait-mobile.jpg` | About-page photo, and the tighter crop shown on phones |
 | `papers/`, `slides/` | PDFs linked from the pages |
 | `resume.pdf` | Resume, linked under LinkedIn in the sidebar |
+| `congressional-speeches/` | The congressional speech data story: a static copy of the Claude artifact "Issue realignment in Congress" (its page wrapped in a full HTML document, plus its data files and `pex/` passages). Linked from the nav and from the partisanship entry in `research.html`; it does not change when the artifact does, so copy the artifact's files in again to refresh it |
 | `sitemap.xml`, `robots.txt` | Tell search engines which pages exist; list any new page in `sitemap.xml` |
 | `favicon.ico`, `assets/icon-192.png`, `assets/apple-touch-icon.png`, `assets/favicon.svg` | The blue JA icon: in Google results, browser tabs and phone home screens |
 
@@ -26,7 +27,7 @@ name and links sidebar is only in `index.html`.
 `index.html` also carries a block of structured data (`<script type="application/ld+json">`) that tells
 Google who the site is about. If you add a public profile (Google Scholar, GitHub, a Stanford page),
 add its URL to the `sameAs` list there.
-Substack and Stanford Daily are nav tabs that link straight out to those sites.
+Substack and Stanford Daily are nav tabs that link straight out to those sites; Congressional speeches opens the data story in a new tab the same way.
 
 **Every time you edit the site, update the "Last updated" date.** It is in the footer of all five
 pages (`Last updated December 2026`). Set it to the current month and year in every page before you
