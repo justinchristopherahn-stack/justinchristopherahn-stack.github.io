@@ -124,7 +124,7 @@ h2{font:700 clamp(26px,3.3vw,36px)/1.12 var(--serif);color:var(--ink);letter-spa
 @media(max-width:599px){#s4 .gctl .pnv label.pick{order:-1;flex:1 0 100%}.pnv .pick select{width:100%}.pnv .pnb{flex:1 1 auto;max-width:none;padding:5px 5px;font-size:12px}.pnv .pa{flex:0 0 auto}}
 .pres button.back{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .pres button.chip:disabled{opacity:.35;cursor:default}
-@media(max-width:899px){.scrolly{display:block}.step{justify-content:flex-start!important}.card{max-width:none}.gin{margin-left:0}.scrolly.full .gin{margin-left:0;margin-right:0}.gfx{height:100svh;z-index:1;background:var(--bg);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.steps{position:relative;z-index:2;margin-top:-100svh;padding-block:92svh 75svh}.step{display:block;min-height:0;padding:0;margin-bottom:50svh}.step:last-child{margin-bottom:0}.card{font-size:17px;opacity:1!important;box-shadow:0 2px 14px rgba(0,0,0,.16)}}
+@media(max-width:899px){.scrolly{display:block}.step{justify-content:flex-start!important}.card{max-width:none}.gin{margin-left:0}.scrolly.full .gin{margin-left:0;margin-right:0}.gfx{height:100svh;z-index:1;background:var(--bg);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}.steps{position:relative;z-index:2;margin-top:-100svh;padding-block:92svh 140svh}.step{display:block;min-height:0;padding:0;margin-bottom:140svh}.step:last-child{margin-bottom:0}.card{font-size:17px;opacity:1!important;box-shadow:0 2px 14px rgba(0,0,0,.16)}}
 @media(max-width:520px){body{font-size:17px}.gctl button{padding:6px 9px}.pax{flex-wrap:wrap}.pax span:nth-child(2){order:3;flex-basis:100%;text-align:left}}
 @keyframes lab{from{opacity:0}to{opacity:1}}
 /* today's divide (#s3) and the presidencies (#s4): scrolly sections on the story's own stage */
@@ -540,7 +540,7 @@ const ptsScene = mode => (st, prev, redo) => {
 };
 // hover on the map: the circle under the pointer names its fine topic; in the grouped view its whole group lights up
 // three typical passages per fine topic, loaded on the first hover
-const EXM = {d: null, p: null}; const exLoad = () => EXM.p || (EXM.p = fetch('examples.json').then(r => r.ok ? r.json() : []).catch(() => []).then(d => (EXM.d = d)));
+const EXM = {d: null, p: null}; const exLoad = () => EXM.p || (EXM.p = fetch('examples.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []).then(d => (EXM.d = d)));
 const exHtml = k => { if (!EXM.d) return '<div class="exh">Loading example passages…</div>'; const ex = EXM.d[k] || []; if (!ex.length) return '';
   return '<div class="exh">From the record</div>' + ex.slice(0, 2).map(([y, p, ch, w, t]) => `<p class="ex">“${esc(t)}”<cite>${esc(w)}, ${ch}, ${y}</cite></p>`).join(''); };
 // the details of one fine topic: beside its circle, or docked on phones
@@ -950,7 +950,7 @@ const labLines = (name, pv, w, maxL, cut = true) => { const f = '600 12px "Libre
 // the topics' shares by era; zoomed (tz0–tz3), one era widens, the others shrink in proportion, fade and lose their labels
 const TZ = {n: 0, w: null, a: null, hk: null, pk: null};
 // passages furthest toward each party's side of a topic's era axis (era_ex.json: [era][topic] = [D, R]), loaded with the chart
-const EEX = {d: null, p: null}; const eexLoad = () => EEX.p || (EEX.p = fetch('era_ex.json').then(r => r.ok ? r.json() : []).catch(() => []).then(d => (EEX.d = d)));
+const EEX = {d: null, p: null}; const eexLoad = () => EEX.p || (EEX.p = fetch('era_ex.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : []).catch(() => []).then(d => (EEX.d = d)));
 const eexHtml = (ei, k) => { if (ei < 0) return ''; if (!EEX.d) return '<div class="exh">Loading passages…</div>'; const ex = (EEX.d[ei] || {})[k] || []; if (!ex.length) return '';
   return '<div class="exh">Passages furthest toward each party’s side of the era’s axis</div>' + ex.map(([y, p, ch, w, t]) => `<p class="ex ${p === 'R' ? 'r' : 'd'}">“${esc(t)}”<cite>${esc(w)}, ${ch}, ${y}</cite></p>`).join(''); };
 const topicsScene = focus => (st, prev, redo) => {
@@ -1027,10 +1027,10 @@ const topicsScene = focus => (st, prev, redo) => {
 const PX = {i: 0, open: null, hov: null};
 // passages furthest toward each party’s side of a subtopic’s gap, one file per presidency (pex/p{i}.json), loaded when a topic opens
 const PEXD = {}, PEXP = {};
-const pexGet = i => PEXP[i] || (PEXP[i] = fetch(`pex/p${i}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (PEXD[i] = d)));
+const pexGet = i => PEXP[i] || (PEXP[i] = fetch(`pex/p${i}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (PEXD[i] = d)));
 // and toward each party's side of a topic's gap (pex/t{i}.json, keyed by topic; build_pres_ex_topics.py)
 const TEXD = {}, TEXP = {};
-const texGet = i => TEXP[i] || (TEXP[i] = fetch(`pex/t${i}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (TEXD[i] = d)));
+const texGet = i => TEXP[i] || (TEXP[i] = fetch(`pex/t${i}.json`, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (TEXD[i] = d)));
 const leanCol = (d, r) => { const q = (r || 1e-9) / (d || 1e-9), side = q >= 1 ? 'rep' : 'dem', s = clamp(Math.abs(Math.log(q)) / Math.log(3), .25, 1); return [side, s, q]; };
 const stripe = (side, s) => `repeating-linear-gradient(135deg, color-mix(in oklab, var(--${side}) ${Math.round(100 * s)}%, var(--bg)) 0 3px, color-mix(in oklab, var(--${side}) ${Math.round(35 * s)}%, var(--bg)) 3px 6px)`;
 const tint = (side, s) => `color-mix(in oklab, var(--${side}) ${Math.round(10 + 55 * s)}%, var(--bg))`;
@@ -1087,7 +1087,7 @@ const presList = (p, open, rows0, ta, aSea, info) => { const L = qs('#plist'), i
   if (L.dataset.k !== key) { L.dataset.k = key; L.scrollTop = 0; PX.exp = null; }
   const exs = (e, head) => e && e.length ? `${head ? `<p class="pexh">${head}</p>` : ''}<div class="pexg">${e.map(([y, pa, ch, w, tx]) => `<p class="ex ${pa === 'R' ? 'r' : 'd'}">“${esc(tx)}”<cite>${esc(w)}, ${ch}, ${y}</cite></p>`).join('')}</div>` : '<p class="pexh">No passages to show.</p>';
   const hb = (k, t, n) => `<button type="button" data-sk="${k}"${n ? ' class="n"' : ''} aria-pressed="${SK.k === k}"${SK.k === k ? ` data-d="${SK.d < 0 ? 'desc' : 'asc'}"` : ''} title="Sort by this column">${t}</button>`;
-  let h = `<div class="plh"><span>${open == null ? 'Topic' : 'Subtopic'}</span>${hb('lab', open == null ? (ph ? 'Contrib.' : 'Gap contribution') : (ph ? 'Of topic' : 'Share of the topic’s contribution'))}${hb('vs', ph ? 'Share' : 'Share of divide', 1)}${hb('sp', ph ? 'Speech' : 'Share of speech', 1)}</div>`;
+  let h = `<div class="plh"><span>${open == null ? 'Topic' : 'Subtopic'}</span>${hb('lab', open == null ? (ph ? 'Contrib.' : 'Gap contribution') : (ph ? 'Of topic' : 'Share of the topic’s contribution'))}${hb('vs', 'Length', 1)}${hb('sp', ph ? 'Speech' : 'Share of speech', 1)}</div>`;
   if (open != null && open !== NT) { const e = TEXD[i] ? TEXD[i][KEYS[open]] : null; if (!TEXD[i]) texGet(i).then(() => { if (PX.i === i && PX.open === open) renderPres(); });
     h += `<details class="plx"${PX.xo ? ' open' : ''}><summary>Passages furthest toward each party’s side of its gap, ${esc(p.n)}</summary>${TEXD[i] ? exs(e) : '<p class="pexh">Loading passages…</p>'}</details>`; }
   h += rows.map(r => { const q = r.out ? {lab: aSea, bg: SEA} : sp[r.id], can = open == null ? (r.out ? !!D.G.FWO : !!D.G.FW) : r.id !== NT && r.id < 1000, ex = open != null && can && PX.exp === r.id;
@@ -1156,7 +1156,7 @@ const TD = {d: null, p: null, sel: null, hov: null, mode: 'as', v: null, from: n
 const SHORT = {'Environment and natural resources': 'Environment', 'Housing and urban development': 'Housing', 'Tariffs and industrial policy': 'Tariffs', 'Appointments and investigations': 'Appointments',
   'Agricultural support': 'Farm support', 'Government spending': 'Gov’t spending', 'Military personnel': 'Military', 'Money and banking': 'Money, banking', 'Defense spending': 'Defense', 'Social Security': 'Soc. Security',
   'Foreign relations': 'Foreign rel.', 'Law enforcement': 'Law enforc.', 'Civil liberties': 'Civil liberty', 'Infrastructure': 'Infrastruct.'};
-const tdLoad = () => TD.p || (TD.p = fetch('today.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if (!d) return null;
+const tdLoad = () => TD.p || (TD.p = fetch('today.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => { if (!d) return null;
   const Y = d.y, avg = a => mean(a.filter((v, i) => Y[i] >= 1995)), U = avg(d.gap), u = a => a.map(v => v == null ? null : v / U);
   const prep = (D, R, sD, sR) => { D = u(D); R = u(R); const c = avg(D.map((v, i) => v == null || R[i] == null ? null : (v + R[i]) / 2)), sh = a => a.map(v => v == null ? null : v - c);
     D = sh(D); R = sh(R); const g = D.map((v, i) => v == null || R[i] == null ? null : R[i] - v), today = avg(g), pre = a => { const v = a.filter((x, i) => x != null && Y[i] < 1969); return v.length ? mean(v) : null; };
@@ -1636,8 +1636,8 @@ cv.addEventListener('pointerdown', e => { const st = stages[0].st; if (ED.on || 
 cv.addEventListener('pointermove', e => { if (dragX == null) return; const st = stages[0].st; DRAG[st.fam === 'geo' ? 'geo' : 'pts'] += (e.clientX - dragX) * .01; dragX = e.clientX; st.kick(); });
 const up = () => { dragX = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 const onScroll = () => { if (typing()) return;
-  // phones: cards sit half a screen apart, so the chart changes once the last card has mostly gone off the top
-  const line = innerHeight * (innerWidth < 900 ? .6 : .8);
+  // phones: cards sit 1.4 screens apart, so each chart stands alone for a while after its card leaves; it changes as the next card comes into view
+  const line = innerHeight * .8;
   for (const g of stages) { let act = g.steps[0]; for (const s of g.steps) if (qs('.card', s).getBoundingClientRect().top < line) act = s;
     // the topic map and the break charts take the full page; their text floats over them
     const full = !!act.dataset.full && innerWidth >= 900; if (g.el.classList.contains('full') !== full) g.el.classList.toggle('full', full);
@@ -1648,7 +1648,7 @@ const ro = new ResizeObserver(() => D && drawHero()); ro.observe(qs('#hero'));
 
 // ---------- load
 (async () => {
-  const ld = qs('#s1 .loading'), tx = fetch('text.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  const ld = qs('#s1 .loading'), tx = fetch('text.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null);
   try {
     const res = await fetch('data.json', {cache: 'no-cache'}); const rd = res.body.getReader(); const chunks = []; let n = 0;
     for (;;) { const {done, value} = await rd.read(); if (done) break; chunks.push(value); n += value.length; ld.textContent = `Loading the data… ${(n / 1e6).toFixed(1)} MB`; }
